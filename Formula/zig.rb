@@ -2,12 +2,12 @@ class Zig < Formula
   desc "Programming language designed for robustness, optimality, and clarity"
   homepage "https://ziglang.org/"
   license "MIT"
-  version "0.18.0-dev.1708+99ab0934a"
+  version "0.18.0-dev.1829+2d368e17e"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.1708+99ab0934a.tar.xz"
-      sha256 "05d3de6ab527bf8624ac2ef78ad9d167c0e2552497a70844189f96c988912f01"
+      url "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.1829+2d368e17e.tar.xz"
+      sha256 "65fca972b44aba327df7f2b91646223f1d5becd96db119132b6cad2ad6a65f66"
 
       def install
         bin.install "zig"
@@ -16,8 +16,8 @@ class Zig < Formula
       end
     end
     if Hardware::CPU.intel?
-      url "https://ziglang.org/builds/zig-x86_64-macos-0.18.0-dev.1708+99ab0934a.tar.xz"
-      sha256 "dca3906afc3794e28d7da071c884abb54cbb98cacfb31948c4f904b5c2c0ee49"
+      url "https://ziglang.org/builds/zig-x86_64-macos-0.18.0-dev.1829+2d368e17e.tar.xz"
+      sha256 "62684867c6eb43a3483b7f393c2faea62d8923c79a9e657f52f4ab0df3f05a33"
 
       def install
         bin.install "zig"
@@ -30,8 +30,8 @@ class Zig < Formula
 
   on_linux do
     if Hardware::CPU.intel? #Linux intel
-      url "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.1708+99ab0934a.tar.xz"
-      sha256 "0e0c5410bbf4bdc01db53d3e48c2089e255927434b8f3aedd22d936755dbf979"
+      url "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.1829+2d368e17e.tar.xz"
+      sha256 "a7d75a2bf7b9d7362de6c3b92390eed787a9462f67c400dcfeaf011dafdc7062"
 
       def install
         bin.install "zig"
@@ -39,8 +39,8 @@ class Zig < Formula
       end
     end
     if Hardware::CPU.arm? #Linux arm
-      url "https://ziglang.org/builds/zig-aarch64-linux-0.18.0-dev.1708+99ab0934a.tar.xz"
-      sha256 "c4f71c05be4178627e8fac65d332b5a687d0da47ad40050c37e45829333b229b"
+      url "https://ziglang.org/builds/zig-aarch64-linux-0.18.0-dev.1829+2d368e17e.tar.xz"
+      sha256 "f1eaa8229eb741b4da7235fbf13fd5931939dcaac479f16a5105515e37cba377"
 
       def install
         bin.install "zig"
