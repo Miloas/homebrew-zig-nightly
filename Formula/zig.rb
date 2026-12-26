@@ -4,6 +4,10 @@ class Zig < Formula
   license "MIT"
   version "0.18.0-dev.1936+475c4cee8"
 
+  # Homebrew deletes .tbd files by default, but zig needs this one to provide
+  # libc when cross-compiling to macOS. (bin/lib on macOS, lib on Linux)
+  skip_clean "bin/lib/libc/darwin/libSystem.tbd", "lib/libc/darwin/libSystem.tbd"
+
   on_macos do
     if Hardware::CPU.arm?
       url "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.1936+475c4cee8.tar.xz"
@@ -52,9 +56,8 @@ class Zig < Formula
   test do
     (testpath/"hello.zig").write <<~EOS
       const std = @import("std");
-      pub fn main() !void {
-          const stdout = std.io.getStdOut().writer();
-          try stdout.print("Hello, world!", .{});
+      pub fn main(init: std.process.Init) !void {
+          try std.Io.File.stdout().writeStreamingAll(init.io, "Hello, world!");
       }
     EOS
     system "#{bin}/zig", "build-exe", "hello.zig"
@@ -70,5 +73,9 @@ class Zig < Formula
     EOS
     system "#{bin}/zig", "cc", "hello.c", "-o", "hello"
     assert_equal "Hello, world!", shell_output("./hello")
+
+    # Fails if libSystem.tbd was removed from the keg (see skip_clean above)
+    system "#{bin}/zig", "cc", "-target", "x86_64-macos", "hello.c", "-o", "hello-macos"
+    assert_match "Mach-O", shell_output("file --brief hello-macos")
   end
 end
