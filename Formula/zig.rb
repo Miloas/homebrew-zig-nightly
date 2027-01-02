@@ -2,7 +2,7 @@ class Zig < Formula
   desc "Programming language designed for robustness, optimality, and clarity"
   homepage "https://ziglang.org/"
   license "MIT"
-  version "0.18.0-dev.2087+e861c5192"
+  version "0.18.0-dev.2093+9608999b2"
 
   # Homebrew deletes .tbd files by default, but zig needs this one to provide
   # libc when cross-compiling to macOS. (bin/lib on macOS, lib on Linux)
@@ -10,8 +10,8 @@ class Zig < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2087+e861c5192.tar.xz"
-      sha256 "abbf008d7cc523a48c3c3caa74fb7a0610ce58aec57a7ba6a46da7da16eeafb1"
+      url "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2093+9608999b2.tar.xz"
+      sha256 "144d77088ac2f7353678fa443dda534a6190516aea5d3248bb8f5c9765b3dfac"
 
       def install
         bin.install "zig"
@@ -20,8 +20,8 @@ class Zig < Formula
       end
     end
     if Hardware::CPU.intel?
-      url "https://ziglang.org/builds/zig-x86_64-macos-0.18.0-dev.2087+e861c5192.tar.xz"
-      sha256 "b5ce79ca217539a0413e2c66697e96d8f8e5089c338f8b82037beba33c77246f"
+      url "https://ziglang.org/builds/zig-x86_64-macos-0.18.0-dev.2093+9608999b2.tar.xz"
+      sha256 "db4d3af925b9d9f80eab3840e6b7cc22ca7f1de91013c5817b8abd02c83d7da8"
 
       def install
         bin.install "zig"
@@ -34,8 +34,8 @@ class Zig < Formula
 
   on_linux do
     if Hardware::CPU.intel? #Linux intel
-      url "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.2087+e861c5192.tar.xz"
-      sha256 "92f7f3937e4b586fc490dd806ae302de2ab3c05955a81b9ffbc3bf275896eef0"
+      url "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.2093+9608999b2.tar.xz"
+      sha256 "62b2d1eb5bde92f18e5712061c5716e323dde1eb595c664d47773742a1886a83"
 
       def install
         bin.install "zig"
@@ -43,8 +43,8 @@ class Zig < Formula
       end
     end
     if Hardware::CPU.arm? #Linux arm
-      url "https://ziglang.org/builds/zig-aarch64-linux-0.18.0-dev.2087+e861c5192.tar.xz"
-      sha256 "e3fa2c8b5dccd6654c1b228941bfa76c41949f40f020658718d82a961a056577"
+      url "https://ziglang.org/builds/zig-aarch64-linux-0.18.0-dev.2093+9608999b2.tar.xz"
+      sha256 "d054d5e69a99303076eeea1951317b1463c3a4e3bcd20f3c0af0563f6b33293d"
 
       def install
         bin.install "zig"
